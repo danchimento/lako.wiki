@@ -80,12 +80,16 @@ var gravityTimer = Game.addTimer();
 gravityTimer.repeat = true;
 gravityTimer.delay = 32;
 gravityTimer.tick = function() {
+
+    // Don't let the player fall faster than terminal velicoty
     if (playerVelocityY < terminalVeolicty) {
         playerVelocityY += gravityAccelleration;
     };
     
+    // Move the player based on velocity
     player.top += playerVelocityY;
 
+    // If the player has hit the ground, stop them from moving and reset their position
     if (player.top + player.height >= ground.top) {
         playerVelocityY = 0;
         player.top = ground.top - player.height;
@@ -93,7 +97,8 @@ gravityTimer.tick = function() {
 }
 gravityTimer.start();
 
-Game.keyDown(38, function() {
+// Jump on space key
+Game.keyDown(32, function() {
     playerVelocityY += -20;
 });
 ```
