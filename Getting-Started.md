@@ -1,5 +1,3 @@
-# Creating your first game
-
 1. Create a new folder for your project with 2 files:
    - index.html
    - game.js
